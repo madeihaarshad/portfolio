@@ -4,7 +4,7 @@ export const profile = {
   summary:
     "Final-year Software Engineering student at Bahria University Islamabad with backend internship experience in NestJS, TypeORM and PostgreSQL. I build full-stack (MERN) and AI/computer-vision products and deploy them to production, including SafeCity AI.",
   photo: "/photo.jpeg",
-  linkedin: "https://www.linkedin.com/in/madeiha-arshad",
+  linkedin: "https://www.linkedin.com/in/madeiha-arshad-247239325",
   github: "https://github.com/madeihaarshad",
   email: "madeihasatti08@gmail.com",
   resume: "/resume.pdf",
@@ -88,7 +88,7 @@ export const experience = [
   {
     role: "Backend Developer Intern",
     employer: "Sybrid Pvt. Ltd., Islamabad",
-    duration: "Jul – Aug 2026",
+    duration: "Jul to Aug 2026",
     points: [
       "Developed backend modules for a Hospital Management System using NestJS, TypeORM and PostgreSQL.",
       "Built a real-time chat system with NestJS WebSocket gateways and PostgreSQL message persistence.",

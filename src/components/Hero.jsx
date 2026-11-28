@@ -8,10 +8,10 @@ import {
 import { motion } from "framer-motion";
 import { profile } from "../data/portfolio";
 
-const highlights = [
-  { value: "7+", label: "Projects built" },
-  { value: "MERN · Python · Java", label: "Core stack" },
-  { value: "Live", label: "Deployed apps" },
+const stats = [
+  { value: "7", label: "Projects built" },
+  { value: "2 mo", label: "Backend internship" },
+  { value: "Jun 2027", label: "Graduating" },
 ];
 
 const fadeUp = {
@@ -23,41 +23,39 @@ const fadeUp = {
   }),
 };
 
+const float = (delay) => ({
+  animate: { y: [0, -8, 0] },
+  transition: { duration: 3, repeat: Infinity, ease: "easeInOut", delay },
+});
+
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-violet-50">
-      {/* soft background shapes */}
-      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-100/70 blur-2xl" />
-      <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-violet-100/80 blur-2xl" />
-
-      <div className="relative z-10 flex flex-col-reverse items-center justify-between gap-10 p-8 md:flex-row md:p-14">
+    <section
+      id="home"
+      className="mx-auto max-w-6xl px-4 pb-16 pt-32 md:px-8 md:pb-24 md:pt-40"
+    >
+      <div className="grid items-center gap-14 md:grid-cols-12">
         {/* text */}
-        <div className="max-w-xl text-center md:text-left">
-          <motion.span
+        <div className="text-center md:col-span-7 md:text-left">
+          <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={0}
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"
+            className="flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-widest text-blue-600 md:justify-start"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            Open to remote &amp; part-time roles
-          </motion.span>
+            <span className="h-px w-10 bg-blue-500" />
+            Hi, I’m {profile.name.split(" ")[0]}
+          </motion.p>
 
           <motion.h1
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={1}
-            className="mt-5 text-4xl font-extrabold tracking-tight md:text-6xl"
+            className="text-gradient mt-5 pb-1 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl"
           >
-            Hi, I’m{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">
-              {profile.name.split(" ")[0]}
-            </span>
+            Backend &amp; full-stack developer
           </motion.h1>
 
           <motion.p
@@ -65,39 +63,28 @@ export default function Hero() {
             initial="hidden"
             animate="show"
             custom={2}
-            className="mt-3 text-xl font-semibold text-slate-700 md:text-2xl"
-          >
-            {profile.role}
-          </motion.p>
-
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={3}
-            className="mt-4 leading-relaxed text-slate-600"
+            className="mt-5 max-w-xl leading-relaxed text-slate-600 md:text-lg"
           >
             {profile.summary}
           </motion.p>
 
-          {/* buttons */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={4}
-            className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start"
+            custom={3}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start"
           >
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-violet-600"
             >
               View my work <FaArrowDown className="text-xs" />
             </a>
             <a
               href={profile.resume}
               download
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <FaDownload className="text-xs" /> Résumé
             </a>
@@ -106,7 +93,7 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:text-blue-600 hover:shadow-md"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:text-blue-600"
             >
               <FaLinkedinIn />
             </a>
@@ -115,48 +102,49 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:text-slate-900 hover:shadow-md"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:text-violet-600"
             >
               <FaGithub />
             </a>
           </motion.div>
 
-          {/* highlights */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={5}
-            className="mt-8 grid grid-cols-3 gap-3"
+            custom={4}
+            className="mt-10 flex justify-center gap-8 md:justify-start"
           >
-            {highlights.map((h) => (
+            {stats.map((s, i) => (
               <div
-                key={h.label}
-                className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-3 text-center shadow-sm backdrop-blur"
+                key={s.label}
+                className={i > 0 ? "border-l border-slate-300 pl-8" : ""}
               >
-                <p className="text-sm font-bold text-slate-900 md:text-base">
-                  {h.value}
+                <p className="text-gradient-navy text-2xl font-extrabold">
+                  {s.value}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">{h.label}</p>
+                <p className="mt-0.5 text-xs text-slate-500">{s.label}</p>
               </div>
             ))}
           </motion.div>
         </div>
 
-        {/* photo */}
+        {/* photo: tall arch so your face and shoulders are visible */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative shrink-0"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="relative mx-auto w-72 sm:w-80 md:col-span-5 md:w-full md:max-w-sm"
         >
-          <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-300 via-violet-300 to-pink-200 opacity-60 blur-xl" />
-          <div className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl md:h-80 md:w-80">
+          <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-b-[2rem] rounded-t-[7rem] bg-gradient-to-b from-blue-200 to-emerald-200" />
+          <div className="absolute inset-0 -translate-x-3 -translate-y-3 rounded-b-[2rem] rounded-t-[7rem] border-2 border-violet-200" />
+
+          <div className="relative flex h-[30rem] items-center justify-center overflow-hidden rounded-b-[2rem] rounded-t-[7rem] border-4 border-white bg-white shadow-xl md:h-[36rem]">
             {profile.photo ? (
               <img
                 src={profile.photo}
                 alt={profile.name}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             ) : (
               <div className="flex flex-col items-center gap-2 text-slate-400">
@@ -165,6 +153,27 @@ export default function Hero() {
               </div>
             )}
           </div>
+
+          <motion.div
+            {...float(0)}
+            className="absolute -left-4 bottom-20 flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-lg md:-left-10"
+          >
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            <div>
+              <p className="text-gradient-olive text-xs font-bold">
+                Backend Intern
+              </p>
+              <p className="text-[11px] text-slate-500">Sybrid Pvt. Ltd.</p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            {...float(1.2)}
+            className="absolute -right-3 top-24 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-lg md:-right-8"
+          >
+            <p className="text-gradient text-xs font-bold">SafeCity AI</p>
+            <p className="text-[11px] text-slate-500">Deployed to production</p>
+          </motion.div>
         </motion.div>
       </div>
     </section>
